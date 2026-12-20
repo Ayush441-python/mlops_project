@@ -25,17 +25,20 @@ models = {
     "Linear_Regression": LinearRegression(),
 
     "Random_Forest": RandomForestRegressor(
-        n_estimators=200,
-    max_depth=8,
-    random_state=42
+        n_estimators=500,
+        max_depth=8,
+        random_state=42
     ),
     "Gradient_Boosting": GradientBoostingRegressor(
-        n_estimators=200,
-    learning_rate=0.05,
-    max_depth=4,
-    random_state=42
+        n_estimators=500,
+        learning_rate=0.05,
+        max_depth=8,
+        random_state=42
     )}
 mlflow.set_experiment("Diabetes_Model_Comparsion")
+
+print("MLflow Tracking URI:", mlflow.get_tracking_uri())
+
 
 for name, model in models.items():
 
@@ -67,8 +70,7 @@ for name, model in models.items():
             name=registered_name
         )
 
-        mlflow.log_param("n_estimators", 1000)
-        mlflow.log_param("max_depth", 10)
+        mlflow.log_params(model.get_params())
 
         mlflow.log_metric("MSE", mse)
         mlflow.log_metric("MAE", mae)

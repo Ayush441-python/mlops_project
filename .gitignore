@@ -1,8 +1,31 @@
-/VENV
-__pycache__
+# Virtual Environment
+VENV/
+venv/
+.env/
 
+# Python Cache
+__pycache__/
+*.py[cod]
 
+# Pytest Cache
+.pytest_cache/
+
+# MLflow
 mlflow.db
 mlruns/
 
-.pytest_cache
+# Model Artifacts
+models/*.pkl
+models/*.joblib
+
+# Environment Variables
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# OS Files
+.DS_Store
+Thumbs.db
