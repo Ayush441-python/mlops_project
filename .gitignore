@@ -1,1 +1,6 @@
 /VENV
+__pycache__
+
+
+mlflow.db
+mlruns/
